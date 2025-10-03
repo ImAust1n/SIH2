@@ -1,0 +1,11 @@
+id,state,latitude,longitude,hmpi,category,source
+1,Karnataka,12.9716,77.5946,42,Cautionary,Urban Lake
+2,Maharashtra,19.076,72.8777,65,Unsafe,Industrial Zone
+3,Bihar,25.5941,85.1376,28,Safe,Rural Well
+4,Uttar Pradesh,26.8467,80.9462,73,Unsafe,River Bank
+5,Tamil Nadu,13.0827,80.2707,33,Cautionary,Agricultural Runoff
+6,Kerala,9.9312,76.2673,15,Safe,Community Borewell
+7,Delhi,28.7041,77.1025,55,Unsafe,Landfill Proximity
+8,Gujarat,23.0225,72.5714,22,Safe,Groundwater Pump
+9,Rajasthan,26.9124,75.7873,48,Cautionary,Mining Area
+10,West Bengal,22.5726,88.3639,68,Unsafe,Industrial Waste

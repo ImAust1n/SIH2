@@ -1,0 +1,539 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Srota Futuristic Design System - Black background with neon accents */
+
+@layer base {
+  :root {
+    /* Updated color system based on provided palette */
+    /* Base / Background: Rich Black (FOGRA29) – #050C12 */
+    --background: 208 56% 5%;                  /* hsl(208,56%,5%) */
+    --foreground: 0 0% 98%;                    /* Keep high-contrast text */
+
+    /* Neutral / Light: Beau Blue – #B5D5DA */
+    --card: 188 33% 78%;                       /* Light cards/backgrounds */
+    --card-foreground: 208 56% 5%;             /* Dark text on light cards */
+
+    --popover: 188 33% 78%;
+    --popover-foreground: 208 56% 5%;
+
+    /* Primary Accent: Sea Serpent – #58C0DB */
+    --primary: 192 65% 60%;                    /* hsl(192,65%,60%) */
+    --primary-foreground: 208 56% 5%;          /* Dark text on primary */
+
+    /* Secondary Accent: Green-Blue – #166DA6 */
+    --secondary: 188 33% 78%;                  /* Secondary (neutral/light) */
+    --secondary-foreground: 208 56% 5%;
+
+    /* Depth / Highlights: Dark Midnight Blue – #063467 */
+    --muted: 212 89% 21%;                      /* Deep sections/dividers */
+    --muted-foreground: 0 0% 98%;
+
+    --accent: 204 77% 37%;                     /* hsl(204,77%,37%) */
+    --accent-foreground: 0 0% 98%;
+
+    /* Destructive remains red for errors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Borders/inputs use depth color; ring uses primary */
+    --border: 212 89% 21%;
+    --input: 212 89% 21%;
+    --ring: 192 65% 60%;
+
+    /* Tokens adjusted to align with new palette */
+    --neon-green: 192 65% 60%;                 /* Reuse for primary glow */
+    --electric-blue: 204 77% 37%;              /* Secondary accent */
+    --cyber-grey: 212 89% 21%;                 /* Depth */
+    --glow-intensity: 0.6;
+    --glow-offwhite: 0 0% 100%;                /* Off-white glow base */
+
+    /* Gradients tuned to primary/accent */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(var(--background)) 0%, hsl(208 56% 8%) 50%, hsl(var(--background)) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(188 33% 82%) 0%, hsl(188 33% 74%) 100%);
+    --gradient-neon: linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+
+    /* Shadows */
+    --shadow-neon: 0 0 20px hsl(var(--neon-green) / var(--glow-intensity));
+    --shadow-blue: 0 0 20px hsl(var(--electric-blue) / var(--glow-intensity));
+    --shadow-card: 0 8px 32px hsl(208 56% 2% / 0.8);
+    --shadow-elevated: 0 16px 48px hsl(208 56% 2% / 0.9);
+
+    /* Motion & radius */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-glow: all 0.2s ease-out;
+    --bounce-duration: 0.6s;
+
+    --radius: 0.75rem;
+
+    /* Sidebar (align to new palette) */
+    --sidebar-background: 208 56% 5%;          /* Use base background */
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 192 65% 60%;
+    --sidebar-primary-foreground: 208 56% 5%;
+    --sidebar-accent: 204 77% 37%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 212 89% 21%;
+    --sidebar-ring: 192 65% 60%;
+  }
+
+  /* Light theme (activated by adding class 'light' on <html>) */
+  .light {
+    /* Light Mode Neutrals */
+    /* 4️⃣ Frost White (#EEF0F2): main background */
+    --background: 210 10% 95%;
+    /* 1️⃣ Charcoal Black (#1C1C1C): text/icons */
+    --foreground: 0 0% 11%;
+
+    /* 2️⃣ Mist Grey (#DADDD8): cards/panels/popovers */
+    --card: 90 6% 86%;
+    --card-foreground: 0 0% 11%;
+    --popover: 90 6% 86%;
+    --popover-foreground: 0 0% 11%;
+
+    /* Primary Buttons / Accents: Charcoal Black (#1C1C1C) */
+    --primary: 0 0% 11%;
+    --primary-foreground: 0 0% 100%; /* white for contrast on dark primary */
+    --accent: 0 0% 11%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Secondary Sections / Panels: Soft Stone (#ECEBE4) */
+    --secondary: 50 12% 91%;
+    --secondary-foreground: 0 0% 11%;
+
+    /* 3️⃣ Soft Stone (#ECEBE4): section dividers */
+    --muted: 50 12% 91%;
+    --muted-foreground: 0 0% 30%;
+
+    /* Hover + Inputs: Pure White (#FAFAFF) */
+    --input: 0 0% 99%;
+
+    /* 5️⃣ Pure White (#FAFAFF): highlights, hover, borders */
+    --border: 0 0% 99%;
+    --ring: 0 0% 99%;
+
+    /* Tokens & visual helpers */
+    --neon-green: 192 65% 60%;
+    --electric-blue: 204 77% 37%;
+    --cyber-grey: 210 10% 25%;
+    --glow-intensity: 0.4;
+
+    /* Gradients tuned for light surfaces */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(var(--background)) 0%, hsl(30 30% 88%) 50%, hsl(var(--background)) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(25 27% 86%) 0%, hsl(25 27% 82%) 100%);
+    --gradient-neon: linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+
+    /* Shadows softer in light mode */
+    --shadow-neon: 0 0 12px hsl(var(--accent) / 0.35);
+    --shadow-blue: 0 0 12px hsl(var(--primary) / 0.35);
+    --shadow-card: 0 8px 28px hsl(210 10% 10% / 0.12);
+    --shadow-elevated: 0 16px 40px hsl(210 10% 10% / 0.16);
+
+    /* Sidebar for light using Mist Grey + Charcoal + Pure White */
+    --sidebar-background: 90 6% 90%;
+    --sidebar-foreground: 0 0% 11%;
+    --sidebar-primary: 22 29% 55%;
+    --sidebar-primary-foreground: 0 0% 11%;
+    --sidebar-accent: 22 29% 65%;
+    --sidebar-accent-foreground: 0 0% 11%;
+    --sidebar-border: 0 0% 99%;
+    --sidebar-ring: 0 0% 99%;
+  }
+
+  .dark {
+    /* Mirror the same palette in dark mode for consistency */
+    --background: 208 56% 5%;
+    --foreground: 0 0% 98%;
+
+    --card: 188 33% 78%;
+    --card-foreground: 208 56% 5%;
+
+    --popover: 188 33% 78%;
+    --popover-foreground: 208 56% 5%;
+
+    --primary: 192 65% 60%;
+    --primary-foreground: 208 56% 5%;
+
+    --secondary: 188 33% 78%;
+    --secondary-foreground: 208 56% 5%;
+
+    --muted: 212 89% 21%;
+    --muted-foreground: 0 0% 98%;
+
+    --accent: 204 77% 37%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 212 89% 21%;
+    --input: 212 89% 21%;
+    --ring: 192 65% 60%;
+
+    --sidebar-background: 208 56% 5%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 192 65% 60%;
+    --sidebar-primary-foreground: 208 56% 5%;
+    --sidebar-accent: 204 77% 37%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 212 89% 21%;
+    --sidebar-ring: 192 65% 60%;
+  }
+
+  /* Light mode: ensure main headings use Charcoal Black */
+  .light h1,
+  .light h2,
+  .light h3 {
+    color: hsl(var(--foreground)); /* Charcoal Black (0 0% 11%) */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    background: radial-gradient(ellipse at top, hsl(0 0% 3%) 0%, hsl(var(--background)) 50%);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3 {
+    font-family: "DM Serif Text", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    font-weight: 400;
+  }
+}
+
+@layer components {
+  /* Make muted text darker globally for better readability on dark backgrounds */
+  .text-muted-foreground {
+    color: hsl(var(--foreground) / 0.85);
+  }
+
+  /* Hero text animations */
+  .hero-text {
+    @apply opacity-0 translate-y-6;
+    animation: hero-fade-in 0.8s ease-out forwards;
+  }
+
+  .hero-text-delay {
+    @apply opacity-0 translate-y-6;
+    animation: hero-fade-in 0.8s ease-out 0.3s forwards;
+  }
+
+  /* Neon glow effects */
+  .neon-glow {
+    text-shadow: 0 0 10px hsl(var(--glow-offwhite) / 0.75), 0 0 20px hsl(var(--glow-offwhite) / 0.5), 0 0 30px hsl(var(--glow-offwhite) / 0.35);
+    filter: drop-shadow(0 0 8px hsl(var(--glow-offwhite) / 0.4));
+  }
+
+  .blue-glow {
+    text-shadow: 0 0 10px hsl(var(--glow-offwhite) / 0.75), 0 0 20px hsl(var(--glow-offwhite) / 0.5), 0 0 30px hsl(var(--glow-offwhite) / 0.35);
+    filter: drop-shadow(0 0 8px hsl(var(--glow-offwhite) / 0.4));
+  }
+
+  /* Dark mode: remove off-white glow and use blue (accent) where glow is needed */
+  .dark .neon-glow,
+  .dark .blue-glow {
+    text-shadow: 0 0 10px hsl(var(--accent) / 0.6), 0 0 20px hsl(var(--accent) / 0.45);
+    filter: drop-shadow(0 0 8px hsl(var(--accent) / 0.35));
+  }
+
+  /* Light mode: subtle charcoal glow to match black text */
+  .light .charcoal-glow {
+    text-shadow: 0 0 6px hsl(0 0% 11% / 0.35), 0 0 12px hsl(0 0% 11% / 0.2);
+    filter: drop-shadow(0 0 6px hsl(0 0% 11% / 0.25));
+  }
+
+  /* Button variants */
+  .btn-hero {
+    @apply relative inline-flex items-center justify-center gap-2 align-middle leading-none px-8 py-4 bg-primary text-primary-foreground font-semibold rounded-lg;
+    @apply transition-all duration-300 hover:scale-105;
+    background: var(--gradient-neon);
+    box-shadow: 0 0 12px hsl(var(--glow-offwhite) / 0.45), 0 0 18px hsl(var(--glow-offwhite) / 0.3);
+    will-change: transform, box-shadow;
+  }
+
+  .btn-hero:hover {
+    box-shadow: 0 0 24px hsl(var(--glow-offwhite) / 0.8), 0 0 48px hsl(var(--glow-offwhite) / 0.5), 0 0 72px hsl(var(--glow-offwhite) / 0.35);
+    transform: translateY(-2px);
+    transition: var(--transition-smooth);
+  }
+
+  .btn-hero:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px hsl(var(--background)), 0 0 0 6px hsl(var(--glow-offwhite) / 0.8), 0 0 30px hsl(var(--glow-offwhite) / 0.6);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 align-middle leading-none px-6 py-3 border border-accent/40 text-accent rounded-lg;
+    @apply transition-all duration-300 hover:border-accent hover:bg-accent/10;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 0 hsl(var(--glow-offwhite) / 0); /* baseline to animate from */
+    will-change: box-shadow, transform;
+  }
+
+  /* Ensure icons don't shrink and align neatly with text */
+  .btn-ghost svg,
+  .btn-hero svg {
+    display: block;         /* remove extra inline spacing */
+    flex-shrink: 0;         /* keep icon size consistent */
+  }
+
+  .btn-ghost:hover {
+    box-shadow: 0 0 16px hsl(var(--glow-offwhite) / 0.65), 0 0 28px hsl(var(--glow-offwhite) / 0.45);
+    transform: translateY(-1px);
+    transition: var(--transition-glow);
+  }
+
+  .btn-ghost:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px hsl(var(--background)), 0 0 0 6px hsl(var(--glow-offwhite) / 0.8), 0 0 24px hsl(var(--glow-offwhite) / 0.55);
+  }
+
+  /* Ghost button color variants - same style, only color differs */
+  .btn-ghost--primary {
+    @apply border-primary/40 text-primary hover:border-primary hover:bg-primary/10;
+  }
+  .btn-ghost--primary:hover {
+    box-shadow: 0 0 16px hsl(var(--glow-offwhite) / 0.65), 0 0 28px hsl(var(--glow-offwhite) / 0.45);
+  }
+  .btn-ghost--primary:focus-visible {
+    box-shadow: 0 0 0 3px hsl(var(--background)), 0 0 0 6px hsl(var(--primary) / 0.8), 0 0 24px hsl(var(--primary) / 0.55);
+  }
+
+  .btn-ghost--destructive {
+    @apply border-destructive/40 text-destructive hover:border-destructive hover:bg-destructive/10;
+  }
+  .btn-ghost--destructive:hover {
+    box-shadow: 0 0 16px hsl(var(--glow-offwhite) / 0.65), 0 0 28px hsl(var(--glow-offwhite) / 0.45);
+  }
+  .btn-ghost--destructive:focus-visible {
+    box-shadow: 0 0 0 3px hsl(var(--background)), 0 0 0 6px hsl(var(--destructive) / 0.8), 0 0 24px hsl(var(--destructive) / 0.55);
+  }
+
+  /* Card styles */
+  .card-futuristic {
+    @apply bg-card border border-border/30 rounded-xl p-6;
+    background: var(--gradient-card);
+    backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-futuristic:hover {
+    @apply border-primary/50;
+    box-shadow: var(--shadow-elevated), 0 0 20px hsl(var(--neon-green) / 0.2);
+    transform: translateY(-4px);
+    transition: var(--transition-smooth);
+  }
+
+  /* Improve readability: darker muted text on light card surfaces */
+  .card-futuristic .text-muted-foreground {
+    color: hsl(var(--card-foreground) / 0.75);
+  }
+
+  /* Navigation styles */
+  .nav-link {
+    @apply relative px-4 py-2 text-foreground/80 transition-all duration-300;
+    @apply hover:text-primary;
+  }
+
+  /* Light mode navbar gradient + grey text */
+  .light .navbar-root {
+    background: linear-gradient(135deg, hsl(90 6% 86% / 0.9) 0%, hsl(210 10% 95% / 0.9) 100%);
+    color: hsl(var(--foreground));
+  }
+  .light .navbar-root .nav-link {
+    color: hsl(var(--foreground) / 0.8);
+  }
+
+  /* Hover and active states: blue (primary) like before */
+  .nav-link:hover,
+  .nav-link.active {
+    color: hsl(var(--primary));
+    text-shadow: none;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300;
+    background: hsl(var(--primary)); /* blue underline */
+    box-shadow: 0 0 6px hsl(var(--primary) / 0.6);
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    @apply w-full;
+    box-shadow: 0 0 10px hsl(var(--primary) / 0.8);
+  }
+
+  /* Dark mode: replace off-white button glows with accent (blue) */
+  .dark .btn-hero {
+    box-shadow: 0 0 12px hsl(var(--accent) / 0.45), 0 0 18px hsl(var(--accent) / 0.3);
+  }
+  .dark .btn-hero:hover {
+    box-shadow: 0 0 24px hsl(var(--accent) / 0.8), 0 0 48px hsl(var(--accent) / 0.5), 0 0 72px hsl(var(--accent) / 0.35);
+  }
+  .dark .btn-hero:focus-visible {
+    box-shadow: 0 0 0 3px hsl(var(--background)), 0 0 0 6px hsl(var(--accent) / 0.8), 0 0 30px hsl(var(--accent) / 0.6);
+  }
+
+  .dark .btn-ghost:hover {
+    box-shadow: 0 0 16px hsl(var(--accent) / 0.65), 0 0 28px hsl(var(--accent) / 0.45);
+  }
+  .dark .btn-ghost:focus-visible {
+    box-shadow: 0 0 0 3px hsl(var(--background)), 0 0 0 6px hsl(var(--accent) / 0.8), 0 0 24px hsl(var(--accent) / 0.55);
+  }
+
+  /* Floating elements */
+  .floating {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  /* Pulse animation for chatbot */
+  .pulse-neon {
+    animation: pulse-neon 2s infinite;
+  }
+
+  /* Dark mode: swap pulse animation to blue-accent */
+  .dark .pulse-neon {
+    animation: pulse-blue 2s infinite;
+  }
+
+  /* Interactive hover states */
+  .interactive-hover {
+    @apply transition-all duration-300 cursor-pointer;
+  }
+
+  .interactive-hover:hover {
+    transform: scale(1.02) translateY(-2px);
+    filter: brightness(1.1);
+  }
+}
+
+@layer utilities {
+  /* Text gradients */
+  .text-gradient {
+    background: var(--gradient-neon);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-hero {
+    @apply text-4xl md:text-6xl font-bold tracking-tight;
+    background: linear-gradient(135deg, hsl(var(--foreground)) 0%, hsl(var(--primary)) 50%, hsl(var(--accent)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Light mode override: use a subtle light charcoal gradient for hero title */
+  .light .text-hero {
+    background: linear-gradient(
+      135deg,
+      hsl(0 0% 25%) 0%,   /* lighter charcoal */
+      hsl(0 0% 18%) 40%,  /* charcoal */
+      hsl(0 0% 11%) 100%  /* deep charcoal */
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /* Add a subtle glow that works with gradient-clipped text */
+    filter: drop-shadow(0 0 6px hsl(0 0% 11% / 0.25)) drop-shadow(0 0 10px hsl(0 0% 11% / 0.18));
+  }
+
+  /* Light mode subtitle glow helper for hero chip */
+  .light .hero-subtitle-glow {
+    text-shadow: 0 0 4px hsl(0 0% 11% / 0.25), 0 0 8px hsl(0 0% 11% / 0.18);
+    filter: drop-shadow(0 0 4px hsl(0 0% 11% / 0.18));
+  }
+
+  /* Loading states */
+  .skeleton-neon {
+    @apply animate-pulse bg-gradient-to-r from-muted via-primary/20 to-muted;
+  }
+
+  /* Custom scrollbar */
+  .scrollbar-futuristic::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .scrollbar-futuristic::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  .scrollbar-futuristic::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, hsl(var(--primary)), hsl(var(--accent)));
+    border-radius: 4px;
+  }
+
+  .scrollbar-futuristic::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, hsl(var(--accent)), hsl(var(--primary)));
+  }
+}
+
+/* Keyframe animations */
+@keyframes hero-fade-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse-neon {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(var(--glow-offwhite) / 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(var(--glow-offwhite) / 0.8), 0 0 60px hsl(var(--glow-offwhite) / 0.4);
+  }
+}
+
+/* Blue pulse for dark mode */
+@keyframes pulse-blue {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(var(--accent) / 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(var(--accent) / 0.8), 0 0 60px hsl(var(--accent) / 0.4);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px hsl(var(--glow-offwhite) / 0.6));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px hsl(var(--glow-offwhite) / 0.95));
+  }
+}
+
+/* Blue glow pulse for dark mode; used by Tailwind class 'animate-glow-pulse' override */
+@keyframes glow-pulse-blue {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px hsl(var(--accent) / 0.6));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px hsl(var(--accent) / 0.95));
+  }
+}
+
+/* Override animation-name for Tailwind utility in dark mode */
+.dark .animate-glow-pulse {
+  animation-name: glow-pulse-blue;
+}
